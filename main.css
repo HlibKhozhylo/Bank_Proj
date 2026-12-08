@@ -1,0 +1,536 @@
+/* Загальний стиль сторінки */
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background: linear-gradient(135deg, #1e3c72, #2a5298);
+    color: white;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+/* Заголовок */
+h1 {
+    margin-top: 30px;
+    font-size: 32px;
+}
+
+/* Картка банку */
+.bank-card {
+    background: white;
+    color: black;
+    padding: 25px;
+    margin-top: 30px;
+    border-radius: 15px;
+    width: 300px;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.3);
+    text-align: center;
+}
+
+/* Баланс */
+.balance {
+    font-size: 24px;
+    font-weight: bold;
+    margin: 10px 0 20px;
+}
+
+/* Інпути */
+input {
+    width: 80%;
+    padding: 8px;
+    margin: 5px 0 10px;
+    border-radius: 8px;
+    border: 1px solid #ccc;
+    outline: none;
+    font-size: 14px;
+}
+
+/* базова кнопка */
+button {
+    padding: 10px 16px;
+    border: none;
+    border-radius: 10px;
+    font-size: 14px;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+/* ефект натискання */
+button:active {
+    transform: scale(0.95);
+}
+
+/* Кнопка */
+#InfoAddBtn {
+    position: relative;
+    top:35px;
+    right: 135px;
+    background: #4CAF50;
+    color: #333;
+    font-weight: bold;
+    border-radius: 50%;
+    width: 25px;
+    height: 25px;
+    padding: 0;
+    cursor: pointer;
+}
+
+#dropdownMenuInfoAdd {
+    position: absolute;
+    top: 390px;
+    left: 27%;
+    right: auto;
+
+
+    background: white;
+    border-radius: 10px;
+    padding: 0;
+    margin: 0;
+    min-width: 160px;
+    z-index: 10;
+
+    box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+
+    opacity: 0;
+    transform: translate(-50%, -10px);
+    pointer-events: none;
+
+    transition: all 0.25s ease;
+}
+
+#dropdownMenuInfoAdd.show {
+    opacity: 1;
+    transform: translate(-50%, 0);
+    pointer-events: auto;
+}
+
+#ATI{
+    padding: 8px 10px;
+    margin: 0;
+    font-size: 15px;
+    font-weight: bold;
+    color:#3e8e41;
+}
+
+/* Кнопка */
+#InfoWithdrawBtn {
+    position: relative;
+    top:120px;
+    right: 165px;
+    background: #f44336;
+    color: #333 ;
+    font-weight: bold;
+    border-radius: 50%;
+    width: 25px;
+    height: 25px;
+    padding: 0;
+    cursor: pointer;
+}
+
+#dropdownMenuInfoWithdraw {
+    position: absolute;
+    top: 480px;
+    left: 425px;
+    right: auto;
+
+    background: white;
+    border-radius: 10px;
+    padding: 0;
+    margin: 0;
+    min-width: 160px;
+    z-index: 10;
+
+    box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+
+    opacity: 0;
+    transform: translate(-50%, -10px);
+    pointer-events: none;
+
+    transition: all 0.25s ease;
+}
+
+#dropdownMenuInfoWithdraw.show {
+    opacity: 1;
+    transform: translate(-50%, 0);
+    pointer-events: auto;
+}
+
+#WTI{
+    padding: 8px 10px;
+    margin: 0;
+    font-size: 15px;
+    font-weight: bold;
+    color:#d32f2f ;
+}
+
+/* --- ПОПОВНЕННЯ --- */
+#addBtn {
+    background: linear-gradient(145deg, #4CAF50, #3e8e41);
+    color: white;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+}
+
+#addBtn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 15px rgba(0,0,0,0.3);
+}
+
+
+/* --- ЗНЯТТЯ --- */
+
+/* Контейнер швидких дій */
+#quickDropdown {
+    position: relative;
+}
+
+/* Кнопка виведення коштів */
+#withdrawBtn {
+    background: linear-gradient(145deg, #f44336, #d32f2f);
+    color: white;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+    white-space: nowrap; /* Забороняє перенос тексту на новий рядок */
+    margin: 0;
+}
+
+#withdrawBtn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 15px rgba(0,0,0,0.3);
+}
+
+/* Кнопка швидких дій (прибрано дубль з position: absolute) */
+#quickWithdrawBtn {
+    background: #FF9800;
+    color: #333;
+    padding: 10px 14px;
+    cursor: pointer;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+    white-space: nowrap; /* Щоб "Швидкі дії" були в 1 рядок */
+    margin: 0;
+}
+
+/* Випадаюче меню */
+#dropdownBtns {
+    position: absolute;
+    top: calc(100% + 8px);
+    left: 0px;; /* Вирівнюємо по правому краю кнопки, щоб меню не вилізло за межі картки */
+    
+    background: white;
+    border-radius: 10px;
+    padding: 10px;
+    margin: 0;
+    min-width: 200px;
+    z-index: 10;
+
+    box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+
+    opacity: 0;
+    transform: translateY(-10px);
+    pointer-events: none;
+
+    transition: all 0.25s ease;
+}
+
+#dropdownBtns.show {
+    opacity: 1;
+    transform: translateY(0);
+    pointer-events: auto;
+}
+
+#WithdrawText {
+    padding: 8px 10px;
+    margin: 0;
+    font-size: 15px;
+    font-weight: bold;
+    color: #d32f2f;
+}
+
+#AllBtn{
+    background: linear-gradient(
+        to top,
+        #d32f2f 100%,
+        #e0e0e0 0%
+    );
+}
+
+#HalfBtn {
+    background: linear-gradient(
+        to top,
+        #d32f2f 50%,
+        #e0e0e0 50%
+    );
+}
+
+#QuarterBtn{
+    background: linear-gradient(
+        to top,
+        #d32f2f 25%,
+        #e0e0e0 25%
+    );
+}
+
+#AddText {
+    padding: 8px 10px;
+    margin: 0;
+    font-size: 15px;
+    font-weight: bold;
+    color: #3e8e41;
+}
+
+#Btn01{
+    background: linear-gradient(
+        to top,
+        #3e8e41 0,1%,
+        #e0e0e0 0,1%
+    );
+}
+
+#Btn1 {
+    background: linear-gradient(
+        to top,
+        #3e8e41 1%,
+        #e0e0e0 1%
+    );
+}
+
+#Btn10{
+    background: linear-gradient(
+        to top,
+        #3e8e41 10%,
+        #e0e0e0 10%
+    );
+}
+
+#Btn100{
+    margin-top:5px ;
+    background: linear-gradient(
+        to top,
+        #3e8e41 100%,
+        #e0e0e0 0%
+    );
+}
+
+/* --- ВИТРАТИ --- */
+#spendBtn {
+      top: 20px;
+     right: 20px;
+    margin-bottom: 15px;
+    background: #aaa;
+    color: white;
+    box-shadow: none;
+}
+
+/* заблокована */
+#spendBtn.locked {
+      top: 20px;
+  right: 20px;
+    background: #999;
+    opacity: 0.7;
+}
+
+/* активна */
+#spendBtn.active {
+      top: 20px;
+  right: 20px;
+    background: linear-gradient(145deg, #ff9800, #e68900);
+    box-shadow: 0 4px 15px rgba(255,152,0,0.5);
+    animation: glow 1s infinite alternate;
+}
+
+/* магія */
+@keyframes glow {
+    from {
+        box-shadow: 0 0 5px #ff9800;
+    }
+    to {
+        box-shadow: 0 0 20px #ff9800;
+    }
+}
+
+.toast {
+    position: fixed;
+    top: 20px;
+    right: 20px;
+    padding: 15px 25px;
+    background: #333;
+    color: white;
+    border-radius: 8px;
+    font-family: sans-serif;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+    opacity: 0;
+    transition: opacity 0.3s ease, transform 0.3s ease;
+    transform: translateY(-20px);
+    pointer-events: none;
+    z-index: 1000;
+}
+
+.toast.show {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+.profile {
+    position: absolute;
+    top: 20px;
+    right: 20px;
+
+    display: flex;
+    align-items: center;
+    gap: 10px;
+
+    background: rgba(255, 255, 255, 0.1);
+    padding: 10px 15px;
+    border-radius: 12px;
+
+    backdrop-filter: blur(10px);
+    color: white;
+}
+
+/* аватар */
+.avatar {
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    object-fit: cover;
+}
+
+/* текст */
+.profile-info {
+    display: flex;
+    flex-direction: column;
+}
+
+.name {
+    margin: 0;
+    font-size: 14px;
+}
+
+.profile-id {
+    margin: 0;
+    font-size: 12px;
+    opacity: 0.7;
+}
+
+/* кнопка */
+.change-btn {
+    padding: 5px 8px;
+    font-size: 12px;
+    border-radius: 8px;
+    border: none;
+    cursor: pointer;
+}
+
+#dropdownMenu {
+    position: absolute;
+    top: 100%;
+    right: 0;
+
+    background: white;
+    border-radius: 10px;
+    padding: 0;
+    margin: 0;
+    min-width: 160px;
+
+    box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+
+    /* 👇 магія */
+    opacity: 0;
+    transform: translateY(-10px);
+    pointer-events: none;
+
+    transition: all 0.25s ease;
+}
+
+#dropdownMenu.show {
+    opacity: 1;
+    transform: translateY(0);
+    pointer-events: auto;
+}
+
+#dropdownMenu p {
+    margin: 0;
+    color:black;
+    margin: 0;
+    padding: 8px 10px;
+    cursor: pointer;
+}
+
+#dropdownMenu p:hover {
+    background: #f0f0f0;
+}
+
+#dropdownMenu p.active-profile {
+    background: #ff9800;
+    color: white;
+    font-weight: bold;
+}
+
+.modal {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+
+  background: rgba(0,0,0,0.5);
+
+  display: none;
+  align-items: center;
+  justify-content: center;
+
+  z-index: 999;
+}
+
+.modal.show {
+  display: flex;
+}
+
+.modal-content {
+  background: linear-gradient(135deg, #1e3c72, #2a5298);
+  padding: 20px;
+  border-radius: 12px;
+  text-align: center;
+  box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+}
+
+.modal-actions {
+  margin-top: 15px;
+  display: flex;
+  gap: 10px;
+  justify-content: center;
+}
+
+#confirm-yes {
+  background: #dc3545;
+  color: white;
+  padding: 8px 14px;
+  border: none;
+  border-radius: 8px;
+}
+
+#confirm-no {
+  background: #ccc;
+  padding: 8px 14px;
+  border: none;
+  border-radius: 8px;
+}
+
+.history {
+    text-align: center;
+    margin-top: 20px;
+}
+
+#historyList{
+    list-style: none;
+    padding: 0;
+    margin: 10px 0; /* або 0 якщо хочеш ще щільніше */
+
+}
+
+#clearBtn {
+    background: #e74c3c;
+    color: white;
+}
+
+#clearBtn:hover {
+    background: #c0392b;
+}

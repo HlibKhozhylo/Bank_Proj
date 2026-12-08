@@ -1,0 +1,310 @@
+.step {
+    color: #999;
+}
+
+.step.active {
+    color: #FF9800;
+}
+
+.step.completed {
+    color: #2ecc71;
+}
+
+
+/* =================================
+   ОСНОВНІ НАЛАШТУВАННЯ
+================================= */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    gap: 25px;
+
+    font-family: Arial, sans-serif;
+    background: linear-gradient(135deg, #101827, #080d17);
+    color: #dce6fa;
+    padding: 30px;
+}
+
+
+/* =================================
+   ЗАГОЛОВОК
+================================= */
+
+#TextLogo {
+    font-size: 30px;
+    font-weight: 700;
+    letter-spacing: 1px;
+    color: #91acd8;
+    text-align: center;
+    margin: 0;
+}
+
+
+/* =================================
+   КАРТКА РЕЄСТРАЦІЇ
+================================= */
+
+#registrationField {
+    width: 545px;
+    padding: 34px 30px;
+
+    background: linear-gradient(145deg, #22314c, #293c5e);
+    border: 1px solid #405b82;
+    border-radius: 12px;
+
+    box-shadow: 0 15px 45px rgba(0, 0, 0, 0.35);
+}
+
+
+
+/* =================================
+   ІНДИКАТОР ЕТАПІВ
+================================= */
+
+#registrationSteps {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 34px;
+}
+
+/* Загальні налаштування */
+
+.step,
+.step2,
+.step3 {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 10px;
+
+    color: #8495b2;
+    transition: all 0.25s ease;
+}
+
+/* Іконки */
+
+.step svg,
+.step2 svg,
+.step3 svg {
+    width: 48px;
+    height: 48px;
+    padding: 10px;
+
+    border: 1px solid #405477;
+    border-radius: 9px;
+    background: #22314c;
+
+    transition: all 0.25s ease;
+}
+
+/* Підписи */
+
+.step p,
+.step2 p,
+.step3 p {
+    font-size: 14px;
+    font-weight: 700;
+}
+
+/* Перший етап — активний */
+
+.active1 {
+    color: #ffad24;
+}
+
+.active1 svg {
+    color: white;
+    background: linear-gradient(135deg, #ffb52e, #ed8e00);
+    border-color: #ffad24;
+
+    box-shadow: 0 0 18px rgba(255, 165, 0, 0.3);
+}
+
+
+.step.completed {
+    color: #79c995;
+}
+
+.step.completed svg {
+    color: #79c995;
+    border-color: #579c70;
+}
+
+
+/* =================================
+   ПОЛЯ ВВЕДЕННЯ
+================================= */
+
+#FL_Field,
+#Password_Field,
+#Gmail_Field,
+#Agree_Field {
+    margin-bottom: 22px;
+}
+
+#FL_Title,
+#Password_Title,
+#Gmail_Title,
+#Agree_Title {
+    margin-bottom: 10px;
+
+    color: #aec3e9;
+    font-size: 16px;
+    font-weight: 700;
+    line-height: 1.35;
+}
+
+#FL_Input,
+#Password_Input,
+#Gmail_Input,
+#Code_Input {
+    width: 100%;
+    height: 50px;
+    padding: 0 15px;
+
+    background: #141f33;
+    border: 1px solid #405477;
+    border-radius: 6px;
+
+    color: #ffffff;
+    font-size: 15px;
+
+    outline: none;
+    transition: border-color 0.25s, box-shadow 0.25s;
+}
+
+#FL_Input:focus,
+#Password_Input:focus,
+#Gmail_Input:focus,
+#Code_Input:focus {
+    border-color: #ffa51e;
+    box-shadow: 0 0 0 3px rgba(255, 165, 30, 0.12);
+}
+
+input::placeholder {
+    color: #8495b0;
+}
+
+
+/* =================================
+   КНОПКИ
+================================= */
+
+button {
+    min-height: 44px;
+    padding: 0 20px;
+
+    border: 1px solid #e99a0d;
+    border-radius: 6px;
+
+    background: linear-gradient(135deg, #ffb52e, #e58b00);
+    color: white;
+
+    font-size: 14px;
+    font-weight: 700;
+
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+button:hover {
+    filter: brightness(1.12);
+    transform: translateY(-2px);
+}
+
+button:active {
+    transform: scale(0.97);
+}
+
+
+/* =================================
+   КНОПКИ НАЗАД
+================================= */
+
+#BackBtn1,
+#BackBtn2 {
+    background: #293b59;
+    border-color: #526b92;
+    color: #c5d4ef;
+}
+
+#BackBtn1:hover,
+#BackBtn2:hover {
+    background: #354b6d;
+}
+
+
+/* =================================
+   ЕТАПИ РЕЄСТРАЦІЇ
+================================= */
+
+/* Перший етап показується спочатку */
+
+#FirstPart {
+    display: block;
+}
+
+/* Наступні етапи поки приховані */
+
+#SecondPart,
+#ThirdPart {
+    display: none;
+}
+
+.hidden {
+    display: none !important;
+}
+.block {
+    display: block !important;
+}
+
+
+/* =================================
+   АДАПТАЦІЯ ПІД МОБІЛЬНІ ПРИСТРОЇ
+================================= */
+
+@media (max-width: 850px) {
+    body {
+        flex-direction: column;
+        gap: 25px;
+        padding: 20px;
+    }
+
+    #TextLogo {
+        font-size: 26px;
+    }
+
+    #registrationField {
+        width: min(545px, 100%);
+    }
+}
+
+@media (max-width: 450px) {
+    #registrationField {
+        padding: 25px 18px;
+    }
+
+    .step svg {
+        width: 43px;
+        height: 43px;
+    }
+
+    .step p {
+        font-size: 12px;
+    }
+
+    #TextLogo {
+        font-size: 23px;
+    }
+}

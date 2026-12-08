@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <title>My bank</title>
+    <link rel="stylesheet" href="main.css">
+
+
+</head>
+<body>
+    <h1>Мій Банк 🏦</h1>
+<div class="profile">
+    <img class="avatar" src="assets/images/avatar1.png" alt="Фото профілю">
+
+    <div class="profile-info">
+        <h3 id="userName">Олег Іванович</h3>
+        <p id="profileId">Профіль №1</p>
+    </div>
+
+    <div class="dropdown">
+        <button id="changeBtn">Змінити</button>
+
+        <div id="dropdownMenu">
+            <p data-name="Олег Іванович" data-id="Профіль №1" data-img="assets/images/avatar1.png">
+                Олег Іванович
+            </p>
+            <p data-name="Іван Петренко" data-id="Профіль №2" data-img="assets/images/avatar2.png">
+                Іван Петренко
+            </p>
+        </div>
+    </div>
+</div>
+
+
+    <div class="bank-card">
+        <h3>Ваш рахунок:</h3>
+        <p class="balance"><span id="amount">0</span> грн</p>
+
+        <button id="spendBtn" class="locked">
+              Варіанти витрат 💸
+        </button>
+        
+        <p>Тип: <strong>Накопичувальний (Депозит)</strong></p>
+
+        <div id="quickDropdown">
+                <button id="quickWithdrawBtn">Швидкі дії</button>
+
+                <div id="dropdownBtns">
+                    <div id="AddBtns">
+                        <h2 id="AddText">На скільки коштів поповнити рахунок?</h2>
+                        <button id="Btn01">100</button>
+                        <button id="Btn1">1 000</button>
+                        <button id="Btn10">10 000</button>
+                        <button id="Btn100">100 000</button>
+                    </div>
+                    <div id="WithdrawBtns">
+                        <h2 id="WithdrawText">Скільки коштів вивести?</h2>
+                        <button id="AllBtn">Всі</button>
+                        <button id="HalfBtn">50%</button>
+                        <button id="QuarterBtn">25%</button>
+                    </div>
+                </div>
+            </div>
+
+        <div class="dropdownInfo">
+
+            <button id="InfoAddBtn">i</button>
+
+            <div id="dropdownMenuInfoAdd">
+                <div id="ATI"><!--Add_Text-Info-->
+                    <p id="Add1">Поповнення рахунку на суму не менше 20грн.</p>
+                    <p id="Add2">Поповнення рахунку на суму не більше 100 000грн.</p>
+                </div>
+            </div>
+
+
+            <button id="InfoWithdrawBtn">i</button>
+
+            <div id="dropdownMenuInfoWithdraw">
+                <div id="WTI"><!--Withdraw_Text-Info-->
+                        <p id="Withdraw1">Виведеення коштів з рахунку на суму не менше 20грн.</p>
+                        <p id="Withdraw2">Виведеення коштів з рахунку на суму не більше 50 000грн.</p>
+                </div>
+            </div>
+
+        </div>
+        
+        <input type="number" step="10" id="addInput" placeholder="Введіть суму" min="20" max="100000">
+            <button id="addBtn">Поповнити рахунок</button>
+
+        <input type="number" step="10" id="withdrawInput" placeholder="Введіть суму" min="20" max="50000">
+            <button id="withdrawBtn">Вивести кошти</button>
+    </div>
+
+        <div class="history">
+            <h3>Історія</h3>
+            <ul id="historyList"></ul>
+
+            <button id="clearBtn">Очистити історію</button>
+        </div>
+
+        <div id="confirm-modal" class="modal">
+            <div class="modal-content">
+             <p>Точно видалити всю історію?</p>
+             <div class="modal-actions">
+                <button id="confirm-yes">Так, видалити</button>
+                <button id="confirm-no">Ні, не треба</button>
+            </div>
+        </div>
+        </div>
+
+    <div id="spend-section" style=></div>
+
+    <div id="toast" class="toast"></div>
+
+    <script src="main.js"></script>
+</body>
+</html>

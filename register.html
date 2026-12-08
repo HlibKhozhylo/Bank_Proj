@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <title>Register_Page</title>
+    <link rel="stylesheet" href="register.css">
+    <script src="register.js" defer></script>
+</head>
+<body>
+    <h1 id="TextLogo">Реєстрація</h1>
+
+    <div id="registrationField">
+
+            <!-- Індикатор етапів -->
+            <div id="registrationSteps">
+
+                <div class="step active1">
+                    <svg id="StepIcon1" xmlns="http://www.w3.org/2000/svg"
+                        width="32" height="32" viewBox="0 0 24 24"
+                        fill="none" stroke="currentColor"
+                        stroke-width="1.8" stroke-linecap="round"
+                        stroke-linejoin="round">
+                        <circle cx="10" cy="8" r="4"/>
+                        <path d="M3 21v-2a7 7 0 0 1 14 0v2"/>
+                        <path d="M19 8v6"/>
+                        <path d="M16 11h6"/>
+                    </svg>
+                    <p>Дані</p>
+                </div>
+
+                <div class="step2">
+                    <svg id="StepIcon2" xmlns="http://www.w3.org/2000/svg"
+                        width="32" height="32" viewBox="0 0 24 24"
+                        fill="none" stroke="currentColor"
+                        stroke-width="1.8" stroke-linecap="round"
+                        stroke-linejoin="round">
+                        <rect x="2" y="4" width="20" height="16" rx="3"/>
+                        <path d="m3 6 9 7 9-7"/>
+                    </svg>
+                    <p>Пошта</p>
+                </div>
+
+                <div class="step3">
+                    <svg id="StepIcon3" xmlns="http://www.w3.org/2000/svg"
+                        width="32" height="32" viewBox="0 0 24 24"
+                        fill="none" stroke="currentColor"
+                        stroke-width="1.8" stroke-linecap="round"
+                        stroke-linejoin="round">
+                        <path d="M12 22s8-4 8-11V5l-8-3-8 3v6c0 7 8 11 8 11z"/>
+                        <path d="m9 12 2 2 4-4"/>
+                    </svg>
+                    <p>Код</p>
+                </div>
+
+            </div>
+
+        <div id="FirstPart">
+
+            <div id="FL_Field"><!--FL - First Name, Last Name-->
+                <h3 id="FL_Title">Напишіть у поле Імʼя та Прізвище</h3>
+                <input type="text" id="FL_Input" placeholder="Напишіть Імʼя та Прізвище">
+            </div>
+            <div id="Password_Field">
+                <h3 id="Password_Title">Напишіть у поле свій пароль</h3>
+                <input type="password" id="Password_Input" placeholder="Напишіть свій пароль">
+            </div>
+            <button id="FirstNextBtn">Далі →</button>
+        </div>
+
+        <div id="SecondPart">
+            <div id="Gmail_Field">
+                <h3 id="Gmail_Title">Напишіть у поле свою електронну пошту</h3>
+                <input type="email" id="Gmail_Input" placeholder="Напишіть свою електронну пошту">
+            </div>
+            <button id="BackBtn1">← Назад</button>
+            <button id="SecondNextBtn">Далі →</button>
+        </div>
+
+        <div id="ThirdPart">
+            <div id="Agree_Field">
+                <h3 id="Agree_Title">Напишіть у поле код(ще не зроблено)</h3>
+                <input type="text" id="Code_Input" placeholder="Напишіть код з електронної пошти">
+            </div>
+            <button id="BackBtn2">← Назад</button>
+            <button id="ConfirmBtn">Підтвердити</button>
+        </div>
+    </div>
+</body>
+</html>
