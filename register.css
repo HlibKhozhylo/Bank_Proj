@@ -117,7 +117,7 @@ body {
     font-weight: 700;
 }
 
-/* Перший етап — активний */
+/* Перший етап — активний та пройденний */
 
 .active1 {
     color: #ffad24;
@@ -131,14 +131,39 @@ body {
     box-shadow: 0 0 18px rgba(255, 165, 0, 0.3);
 }
 
+.active2 {
+    color: #ffad24;
+}
 
-.step.completed {
+.active2 svg {
+    color: white;
+    background: linear-gradient(135deg, #ffb52e, #ed8e00);
+    border-color: #ffad24;
+    box-shadow: 0 0 18px rgba(255, 165, 0, 0.3);
+}
+
+.active3 {
+    color: #ffad24;
+}
+
+.active3 svg {
+    color: white;
+    background: linear-gradient(135deg, #ffb52e, #ed8e00);
+    border-color: #ffad24;
+    box-shadow: 0 0 18px rgba(255, 165, 0, 0.3);
+}
+
+/* Завершені етапи */
+
+.completed {
     color: #79c995;
 }
 
-.step.completed svg {
+.completed svg {
     color: #79c995;
     border-color: #579c70;
+    background: #22314c;
+    box-shadow: none;
 }
 
 
