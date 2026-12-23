@@ -222,6 +222,96 @@ input::placeholder {
 }
 
 
+/* Порожнє поле */
+.empty {
+    border-color: #405477;
+    box-shadow: none;
+}
+
+/* Порожнє поле при фокусі */
+.empty:focus {
+    border-color: #ffa51e;
+    box-shadow: 0 0 0 3px rgba(255, 165, 30, 0.12);
+}
+
+/*заповнене поле вводу*/
+.filled{
+
+    border-color: #2ecc71;
+    box-shadow: 0 0 0 3px rgba(255, 165, 30, 0.12);
+}
+
+#FL_Input.filled:focus,
+#Password_Input.filled:focus,
+#Gmail_Input.filled:focus,
+#Code_Input.filled:focus {
+    border-color: #2ecc71;
+    box-shadow: 0 0 0 3px rgba(46, 204, 113, 0.12);
+}
+
+#FL_Input.filled,
+#Password_Input.filled,
+#Gmail_Input.filled,
+#Code_Input.filled {
+    border-color: #2ecc71;
+    box-shadow: 0 0 0 3px rgba(46, 204, 113, 0.12);
+}
+
+/* Контейнер поля пароля */
+#Password_Wrapper {
+    position: relative;
+    width: 100%;
+}
+
+/* Залишаємо місце для кнопки */
+#Password_Input {
+    padding-right: 55px;
+}
+
+/* Кнопка показу пароля */
+#PasswordToggleBtn {
+    position: absolute;
+    right: 12px;
+    top: 50%;
+    transform: translateY(-50%);
+
+    min-height: auto;
+    padding: 6px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    background: transparent;
+    border: none;
+    color: #8495b0;
+
+    cursor: pointer;
+    transition: color 0.2s ease;
+}
+
+/* Наведення на кнопку */
+#PasswordToggleBtn:hover {
+    color: #ffad24;
+    filter: none;
+    transform: translateY(-50%);
+}
+
+/* Іконки */
+.eye-closed {
+    display: none;
+}
+
+/* Коли пароль показаний */
+#Password_Wrapper.show-password .eye-open {
+    display: none;
+}
+
+#Password_Wrapper.show-password .eye-closed {
+    display: block;
+}
+
+
 /* =================================
    КНОПКИ
 ================================= */

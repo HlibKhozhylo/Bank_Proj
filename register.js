@@ -66,3 +66,57 @@ BackBtn2.addEventListener("click", () => {
 
     stepColor(2);
 });
+
+const FL_Input = document.getElementById("FL_Input");
+const Password_Input = document.getElementById("Password_Input");
+const Gmail_Input = document.getElementById("Gmail_Input");
+const Code_Input = document.getElementById("Code_Input");
+
+const PasswordToggleBtn = document.getElementById("PasswordToggleBtn");
+const PasswordWrapper = document.getElementById("Password_Wrapper");
+
+PasswordToggleBtn.addEventListener("click", () => {
+
+    if (Password_Input.type === "password") {
+
+        Password_Input.type = "text";
+        PasswordWrapper.classList.add("show-password");
+        PasswordToggleBtn.setAttribute("aria-label", "Приховати пароль");
+
+    } 
+    else {
+
+        Password_Input.type = "password";
+        PasswordWrapper.classList.remove("show-password");
+        PasswordToggleBtn.setAttribute("aria-label", "Показати пароль");
+
+    }
+
+});
+
+const inputs = [
+    FL_Input,
+    Password_Input,
+    Gmail_Input,
+    Code_Input
+];
+
+function checkInput() {
+    inputs.forEach(input => {
+
+        if (input.value.trim() === "") {
+            input.classList.remove("filled");
+            input.classList.add("empty");
+        } 
+        else {
+            input.classList.remove("empty");
+            input.classList.add("filled");
+        }
+
+    });
+}
+inputs.forEach(input => {
+    input.addEventListener("input", checkInput);
+});
+
+checkInput();
