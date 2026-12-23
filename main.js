@@ -375,3 +375,8 @@ addInput.addEventListener("keydown", (e) => {
 withdrawInput.addEventListener("keydown", (e) => {
     if (e.key === "Enter") withdraw();
 });
+
+const RegBtn = document.getElementById("RegBtn");
+RegBtn.addEventListener("click", () => {
+    window.location.href = "register.html"
+})

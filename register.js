@@ -67,6 +67,10 @@ BackBtn2.addEventListener("click", () => {
     stepColor(2);
 });
 
+ConfirmBtn.addEventListener("click", () => {
+    window.location.href = "index.html"
+})
+
 const FL_Input = document.getElementById("FL_Input");
 const Password_Input = document.getElementById("Password_Input");
 const Gmail_Input = document.getElementById("Gmail_Input");
